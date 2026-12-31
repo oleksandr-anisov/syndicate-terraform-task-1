@@ -21,11 +21,26 @@ resource "azurerm_virtual_network" "main" {
   tags                = var.tags
 }
 
-resource "azurerm_subnet" "main" {
-  for_each = var.subnets
-
-  name                 = each.key
+resource "azurerm_subnet" "frontend" {
+  name                 = var.frontend_subnet_name
   resource_group_name  = azurerm_resource_group.main.name
   virtual_network_name = azurerm_virtual_network.main.name
-  address_prefixes     = each.value
+  address_prefixes     = var.frontend_subnet_address_prefixes
+}
+
+resource "azurerm_subnet" "backend" {
+  name                 = var.backend_subnet_name
+  resource_group_name  = azurerm_resource_group.main.name
+  virtual_network_name = azurerm_virtual_network.main.name
+  address_prefixes     = var.backend_subnet_address_prefixes
+}
+
+moved {
+  from = azurerm_subnet.main["frontend"]
+  to   = azurerm_subnet.frontend
+}
+
+moved {
+  from = azurerm_subnet.main["backend"]
+  to   = azurerm_subnet.backend
 }

@@ -38,9 +38,24 @@ variable "vnet_address_space" {
   type        = list(string)
 }
 
-variable "subnets" {
-  description = "Map of subnet names to their address prefixes in CIDR notation"
-  type        = map(list(string))
+variable "frontend_subnet_name" {
+  description = "Name of the frontend subnet"
+  type        = string
+}
+
+variable "frontend_subnet_address_prefixes" {
+  description = "Address prefixes of the frontend subnet in CIDR notation"
+  type        = list(string)
+}
+
+variable "backend_subnet_name" {
+  description = "Name of the backend subnet"
+  type        = string
+}
+
+variable "backend_subnet_address_prefixes" {
+  description = "Address prefixes of the backend subnet in CIDR notation"
+  type        = list(string)
 }
 
 variable "tags" {
