@@ -3,16 +3,6 @@ variable "resource_group_name" {
   type        = string
 }
 
-variable "location" {
-  description = "Azure region of the existing resource group, reused for all other resources"
-  type        = string
-
-  validation {
-    condition     = length(trimspace(var.location)) > 0
-    error_message = "Set location to the region of the existing resource group."
-  }
-}
-
 variable "storage_account_name" {
   description = "Globally unique name of the storage account"
   type        = string
@@ -59,6 +49,6 @@ variable "backend_subnet_address_prefixes" {
 }
 
 variable "tags" {
-  description = "Tags applied to the resource group, storage account and virtual network"
+  description = "Tags applied to the storage account and virtual network"
   type        = map(string)
 }

@@ -1,6 +1,6 @@
 output "rg_id" {
   description = "ID of the resource group"
-  value       = azurerm_resource_group.main.id
+  value       = data.azurerm_resource_group.main.id
 }
 
 output "sa_blob_endpoint" {
